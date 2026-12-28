@@ -4,8 +4,8 @@ This file tells coding agents how to work in this repository. Read it before cha
 
 ## Current status
 
-- **MVP implemented.** Backend and frontend code exist under `backend/` and `frontend/`; see `README.md` for run/test commands and `docs/MILESTONES.md` for implemented scope.
-- The repository is **not yet a Git repository**. Do not run `git init` or create commits without explaining why and getting approval.
+- **MVP implemented (version 1.0.0).** Backend and frontend code exist under `backend/` and `frontend/`; see `README.md` for run/test commands and `docs/MILESTONES.md` for implemented scope.
+- The repository is under Git version control. Do not create commits or push without explicit approval.
 - Runtime data and evidence live outside the source tree by default (`SCOPEX_DATA_DIR`, `$XDG_DATA_HOME/scopex`, or `~/.local/share/scopex`).
 
 ## What SCOPEX is

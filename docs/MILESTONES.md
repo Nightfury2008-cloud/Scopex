@@ -1,8 +1,8 @@
 # SCOPEX — Milestones
 
-Each milestone has explicit acceptance criteria. Milestone Zero and the MVP milestones (1–8) are implemented in this repository. Git initialization was intentionally not performed and still requires approval.
+Each milestone has explicit acceptance criteria. Milestone Zero and the MVP milestones (1–8) are implemented in this repository. The repository is now under Git version control; commits and pushes require explicit approval.
 
-Status: the backend, runner, checks, importers, evidence vault, findings, reporting, audit hash chain, frontend and automated tests are present. See `README.md` for run and verification commands.
+Status: version 1.0.0 includes the backend, runner, checks, importers, evidence vault, findings, reporting, audit hash chain, frontend and automated tests. See `README.md` for run and verification commands.
 
 ## Milestone 0 — Environment & Blueprint (COMPLETE)
 
@@ -13,10 +13,10 @@ Status: the backend, runner, checks, importers, evidence vault, findings, report
 
 ## Milestone 1 — Repository & Backend Skeleton (IMPLEMENTED)
 
-**Goal:** a runnable, safe, tested backend foundation. (Git initialization remains pending approval.)
+**Goal:** a runnable, safe, tested backend foundation.
 
 Scope:
-- Create a `.gitignore` (done). Git initialization remains pending approval.
+- Create a `.gitignore` (done). Repository is under Git version control.
 - Create `backend/` Python project (`pyproject.toml`, ruff, pytest) in a `venv`.
 - Verify every dependency installs on Python 3.14.4 and record confirmed versions.
 - App factory, settings, loopback binding (`127.0.0.1`), SQLite WAL session, Alembic baseline.
@@ -44,7 +44,7 @@ Scope:
 - `runner/registry.py` and check base contract (`id`, name, category, network flag, params schema).
 - Checks: `web_config` (headers, cookie flags, HTTP methods, info disclosure) and `network` (controlled in-scope TCP reachability with strict caps).
 - Evidence emitted per check to the content-addressed store with provenance.
-- Run progress endpoint (poll/SSE); per-run and global stop honored.
+- Run progress endpoint (polling); per-run and global stop honored.
 - Tests: runner lifecycle, cancellation, scope gate before network I/O, timeout enforcement, evidence hashing.
 
 **Acceptance criteria:**
@@ -76,7 +76,7 @@ Scope:
 
 Scope:
 - Evidence timeline + expandable technical inspection panels; hash display/copy; on-demand verification.
-- Finding derivation from check output; review, dedup (`findings/dedupe.py`), severity/confidence assignment.
+- Finding derivation from check output; review, dedup (`findings/derive.py`), severity/confidence assignment.
 - Findings table (TanStack Table) with evidence references.
 
 **Acceptance criteria:**

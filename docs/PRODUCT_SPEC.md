@@ -1,7 +1,8 @@
 # SCOPEX — Product Specification
 
 **Tagline:** Assess. Observe. Verify. Document.
-**Release model:** Completely local desktop/web application.
+**Release model:** Local-first web application served on loopback (single local operator).
+**Implementation status:** Version 1.0.0 MVP implemented; see `README.md` for current capabilities and limitations.
 
 ## 1. Problem
 
@@ -19,10 +20,10 @@ The product is judged on **evidence provenance, organization, verification and r
 
 ## 4. MVP scope (in scope)
 
-1. **Assessments** — create, list, open, archive. Each has a name, client/target note, and status.
+1. **Assessments** — create, list, open, archive. Each has a name, client/target note, and status; creation requires authorization fields and records the acknowledgement atomically.
 2. **Authorization & scope** — explicit, mandatory authorization acknowledgement; a scope definition (hosts/CIDRs/URLs and exclusions) enforced by the backend.
-3. **Web configuration checks** — safe, passive/limited checks: security headers, TLS posture (where feasible), cookie flags, information disclosure, HTTP methods. Non-invasive.
-4. **Local Windows configuration auditing** — limited, read-only checks via fixed, validated commands where technically feasible. Linux/macOS hosts degrade gracefully.
+3. **Web configuration checks** — safe, passive/limited checks: security headers, server metadata, cookie attributes, HTTP methods, HTTPS availability and TLS certificate validity/expiry observation. Non-invasive.
+4. **Read-only local host baseline** — Linux OS/SSH configuration reads and a fixed Windows read-only command allowlist where technically feasible. Unsupported hosts degrade gracefully.
 5. **Limited network observations** — controlled TCP connect/port reachability against **in-scope** targets only, with strict rate/timeout caps. No banners beyond minimal, no exploitation.
 6. **Import** — Nmap XML and SARIF ingested as untrusted input into the assessment.
 7. **Evidence Vault** — content-addressed evidence blobs on disk with DB metadata, origin, timestamps and hash verification.
@@ -42,7 +43,7 @@ The product is judged on **evidence provenance, organization, verification and r
 
 | ID | Requirement |
 | --- | --- |
-| FR-1 | Create an assessment only after authorization acknowledgement is recorded. |
+| FR-1 | Create an assessment only with mandatory authorization acknowledgement fields recorded. |
 | FR-2 | Define and persist scope; backend rejects any target outside scope for every operation. |
 | FR-3 | Run selected check modules against an assessment; each run is cancellable via global stop. |
 | FR-4 | Store each check's raw output as evidence with provenance and SHA-256 hash. |
